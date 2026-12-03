@@ -1125,6 +1125,45 @@
       "levels": [
         400
       ]
+    },
+    {
+      "slug": "model-router-behind-an-ai-gateway",
+      "title": "Model router behind an AI gateway",
+      "excerpt": "Explore Microsoft Foundry model router behind an Azure API Management AI gateway, with approved access, token limits, and managed identity.",
+      "levelRange": "L400",
+      "durationTotal": "4 hours",
+      "order": 34,
+      "icon": "",
+      "color": "#0078d4",
+      "sourceSite": "https://ibranibeny.github.io/foundry-model-router-workshop/",
+      "sourceRepo": "https://github.com/ibranibeny/foundry-model-router-workshop",
+      "conversations": [
+        "ai-flow-human-ambition",
+        "trusted-secure-platform",
+        "agentify-processes",
+        "modernize-confidence"
+      ],
+      "solutionAreas": [
+        "CAIP"
+      ],
+      "assetType": "Workshop",
+      "products": [
+        "AI Foundry",
+        "Model Router",
+        "APIM",
+        "AI Gateway",
+        "Claude",
+        "GPT",
+        "Grok",
+        "MAI",
+        "MicrosoftAIModelRouter"
+      ],
+      "draft": false,
+      "externalUrl": "https://ibranibeny.github.io/foundry-model-router-workshop/",
+      "labSlugs": [],
+      "levels": [
+        400
+      ]
     }
   ],
   "labs": [
