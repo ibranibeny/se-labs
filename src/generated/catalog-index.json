@@ -1164,6 +1164,34 @@
       "levels": [
         400
       ]
+    },
+    {
+      "slug": "mai-explain-from-zero",
+      "title": "MAI, Explain from Zero",
+      "excerpt": "An illustrated introduction to Microsoft AI's MAI models, covering MAI-Voice, MAI-Thinking, architecture, demos, and cost.",
+      "levelRange": "L300",
+      "durationTotal": "~2 hours",
+      "order": 35,
+      "icon": "",
+      "color": "#0078d4",
+      "sourceSite": "https://ibranibeny.github.io/mai-explained/#/1",
+      "sourceRepo": "https://github.com/ibranibeny/mai-explained",
+      "conversations": [
+        "ubiquitous-innovation",
+        "amplify-intelligence",
+        "ai-ready-productivity"
+      ],
+      "solutionAreas": [
+        "CAIP"
+      ],
+      "assetType": "Demo",
+      "products": [],
+      "draft": true,
+      "externalUrl": "https://ibranibeny.github.io/mai-explained/#/1",
+      "labSlugs": [],
+      "levels": [
+        300
+      ]
     }
   ],
   "labs": [
