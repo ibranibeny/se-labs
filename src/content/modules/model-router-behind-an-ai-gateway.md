@@ -15,6 +15,8 @@ asset_type: "Workshop"
 products: [AI Foundry, Model Router, APIM, AI Gateway, Claude, GPT, Grok, MAI, MicrosoftAIModelRouter]
 ---
 
+# Model router behind an AI gateway
+
 This workshop explores **Microsoft Foundry model router** behind an AI gateway using Contoso AI Studio, a browser-based demo. Applications send chat requests to one router deployment instead of choosing a model for each prompt.
 
 The router selects a model suited to the request from a configured pool. The workshop covers custom model subsets including GPT, Claude, DeepSeek, Grok, and MAI, as well as balanced, quality, and cost routing modes; model availability and Claude deployment requirements depend on the subscription and region.
