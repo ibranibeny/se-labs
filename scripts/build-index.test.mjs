@@ -26,6 +26,33 @@ function getModule(modules, slug) {
   return moduleEntry;
 }
 
+test('build-index includes Model router behind an AI gateway as an external workshop', async () => {
+  const modules = await buildIndexAndReadModules();
+  const slug = 'model-router-behind-an-ai-gateway';
+  const asset = getModule(modules, slug);
+
+  assert.equal(modules.filter((item) => item.slug === slug).length, 1);
+  assert.equal(asset.title, 'Model router behind an AI gateway');
+  assert.equal(asset.assetType, 'Workshop');
+  assert.equal(asset.durationTotal, '4 hours');
+  assert.equal(asset.externalUrl, 'https://ibranibeny.github.io/foundry-model-router-workshop/');
+  assert.equal(asset.sourceSite, asset.externalUrl);
+  assert.equal(asset.sourceRepo, 'https://github.com/ibranibeny/foundry-model-router-workshop');
+  assert.deepStrictEqual(asset.levels, [400]);
+  assert.deepStrictEqual(asset.solutionAreas, ['CAIP']);
+  assert.deepStrictEqual(asset.conversations, [
+    'ai-flow-human-ambition',
+    'trusted-secure-platform',
+    'agentify-processes',
+    'modernize-confidence',
+  ]);
+  assert.deepStrictEqual(asset.products, [
+    'AI Foundry', 'Model Router', 'APIM', 'AI Gateway', 'Claude', 'GPT', 'Grok', 'MAI',
+    'MicrosoftAIModelRouter',
+  ]);
+  assert.deepStrictEqual(asset.labSlugs, []);
+});
+
 test('build-index derives levels for external assets from level_range', async () => {
   const modules = await buildIndexAndReadModules();
 
