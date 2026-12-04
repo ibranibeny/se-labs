@@ -1192,6 +1192,37 @@
       "levels": [
         300
       ]
+    },
+    {
+      "slug": "cloud-pki-certificates-as-the-key-to-a-private-company-portal",
+      "title": "Cloud PKI certificates as the key to a private company portal",
+      "excerpt": "An iPhone managed by Intune receives a certificate from Microsoft Cloud PKI, uses it to open an IKEv2/IPsec point-to-site tunnel to an Azure VPN gateway, and reaches a company portal on Azure Container Apps that is only published through Azure Private Link.",
+      "levelRange": "L400",
+      "durationTotal": "4 hours",
+      "order": 999,
+      "icon": "",
+      "color": "#0078d4",
+      "sourceSite": "https://ibranibeny.github.io/contoso-cloudpki-vpn-lab/",
+      "sourceRepo": "https://github.com/ibranibeny/contoso-cloudpki-vpn-lab",
+      "conversations": [
+        "ubiquitous-innovation",
+        "amplify-intelligence",
+        "unified-data-ai-estate"
+      ],
+      "solutionAreas": [
+        "Security"
+      ],
+      "assetType": "Demo",
+      "products": [
+        "Intune",
+        "Cloud PKI"
+      ],
+      "draft": false,
+      "externalUrl": "https://ibranibeny.github.io/contoso-cloudpki-vpn-lab/",
+      "labSlugs": [],
+      "levels": [
+        400
+      ]
     }
   ],
   "labs": [
