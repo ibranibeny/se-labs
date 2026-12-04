@@ -53,6 +53,31 @@ test('build-index includes Model router behind an AI gateway as an external work
   assert.deepStrictEqual(asset.labSlugs, []);
 });
 
+test('build-index includes MAI, Explain from Zero as an external draft L300 demo', async () => {
+  const modules = await buildIndexAndReadModules();
+  const slug = 'mai-explain-from-zero';
+  const asset = getModule(modules, slug);
+
+  assert.equal(modules.filter((item) => item.slug === slug).length, 1);
+  assert.equal(asset.title, 'MAI, Explain from Zero');
+  assert.equal(asset.assetType, 'Demo');
+  assert.equal(asset.draft, true);
+  assert.equal(asset.levelRange, 'L300');
+  assert.equal(asset.durationTotal, '~2 hours');
+  assert.equal(asset.order, 35);
+  assert.equal(asset.externalUrl, 'https://ibranibeny.github.io/mai-explained/#/1');
+  assert.equal(asset.sourceSite, asset.externalUrl);
+  assert.equal(asset.sourceRepo, 'https://github.com/ibranibeny/mai-explained');
+  assert.deepStrictEqual(asset.levels, [300]);
+  assert.deepStrictEqual(asset.solutionAreas, ['CAIP']);
+  assert.deepStrictEqual(asset.conversations, [
+    'ubiquitous-innovation',
+    'amplify-intelligence',
+    'ai-ready-productivity',
+  ]);
+  assert.deepStrictEqual(asset.labSlugs, []);
+});
+
 test('build-index derives levels for external assets from level_range', async () => {
   const modules = await buildIndexAndReadModules();
 
