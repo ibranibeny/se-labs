@@ -5,4 +5,7 @@
 
 | When working on | Topics | Read |
 |---|---|---|
-| Any task in this repo | general | (no docs yet — the sync workflow will populate this table after merge) |
+| App structure, routing, catalog rendering, filters, index generation | next.js, static export, app router, catalog, filters, build-index, body loader | [knowledge/architecture.md](knowledge/architecture.md) |
+| Asset/lab Markdown files, frontmatter fields, taxonomy ids, levels | frontmatter, modules, labs, taxonomy, GTM, draft, external_url | [knowledge/content-model.md](knowledge/content-model.md) |
+| Adding or submitting a new asset | onboard, submit form, issue URL, templates | [knowledge/onboarding-assets.md](knowledge/onboarding-assets.md) |
+| Build, GitHub Pages deploy, agentic workflows, scripts | deploy, gh-pages, basePath, gh-aw, knowledge-base workflow, tests | [knowledge/build-and-automation.md](knowledge/build-and-automation.md) |
