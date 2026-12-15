@@ -1194,6 +1194,48 @@
       ]
     },
     {
+      "slug": "chat-with-your-data",
+      "title": "Chat with Your Data — Grounded, Cited RAG on Azure AI Foundry",
+      "excerpt": "Deploy a persona-branded RAG assistant with a single azd up that answers from your own documents with inline citations, in a web app, Microsoft 365 Copilot Chat and Teams. Built on Azure AI Foundry, Foundry IQ, Azure AI Search and Azure Container Apps.",
+      "levelRange": "L200–L400",
+      "durationTotal": "~1 hour",
+      "order": 36,
+      "icon": "",
+      "color": "#5b5fc7",
+      "sourceSite": "https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator",
+      "sourceRepo": "https://github.com/jon-soong-msft/chat-with-your-data-solution-accelerator",
+      "conversations": [
+        "ubiquitous-innovation",
+        "amplify-intelligence"
+      ],
+      "solutionAreas": [
+        "CAIP"
+      ],
+      "assetType": "Demo",
+      "products": [
+        "Azure AI Foundry",
+        "Foundry IQ",
+        "Azure AI Search",
+        "Azure Container Apps",
+        "Azure Functions",
+        "Azure Cosmos DB",
+        "Azure Database for PostgreSQL",
+        "Agent Framework",
+        "LangGraph",
+        "M365 Copilot",
+        "Microsoft Entra ID",
+        "Azure Developer CLI"
+      ],
+      "draft": false,
+      "externalUrl": "https://github.com/jon-soong-msft/chat-with-your-data-solution-accelerator",
+      "labSlugs": [],
+      "levels": [
+        200,
+        300,
+        400
+      ]
+    },
+    {
       "slug": "cloud-pki-certificates-as-the-key-to-a-private-company-portal",
       "title": "Cloud PKI certificates as the key to a private company portal",
       "excerpt": "An iPhone managed by Intune receives a certificate from Microsoft Cloud PKI, uses it to open an IKEv2/IPsec point-to-site tunnel to an Azure VPN gateway, and reaches a company portal on Azure Container Apps that is only published through Azure Private Link.",
