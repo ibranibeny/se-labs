@@ -286,3 +286,45 @@ test('build-index includes Content Processing Tower Inspection extension demo', 
   assert.equal(asset.draft, false);
   assert.deepStrictEqual(asset.labSlugs, []);
 });
+
+test('build-index includes Chat with Your Data as a non-draft external demo', async () => {
+  const modules = await buildIndexAndReadModules();
+  const slug = 'chat-with-your-data';
+  const asset = getModule(modules, slug);
+
+  assert.equal(modules.filter((item) => item.slug === slug).length, 1);
+  assert.equal(asset.title, 'Chat with Your Data — Grounded, Cited RAG on Azure AI Foundry');
+  assert.equal(asset.assetType, 'Demo');
+  assert.equal(asset.draft, false);
+  assert.equal(asset.levelRange, 'L200–L400');
+  assert.equal(asset.durationTotal, '~1 hour');
+  assert.equal(asset.order, 36);
+  assert.equal(asset.color, '#5b5fc7');
+  assert.equal(
+    asset.externalUrl,
+    'https://github.com/jon-soong-msft/chat-with-your-data-solution-accelerator',
+  );
+  assert.equal(asset.sourceRepo, asset.externalUrl);
+  assert.equal(
+    asset.sourceSite,
+    'https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator',
+  );
+  assert.deepStrictEqual(asset.levels, [200, 300, 400]);
+  assert.deepStrictEqual(asset.solutionAreas, ['CAIP']);
+  assert.deepStrictEqual(asset.conversations, ['ubiquitous-innovation', 'amplify-intelligence']);
+  assert.deepStrictEqual(asset.products, [
+    'Azure AI Foundry',
+    'Foundry IQ',
+    'Azure AI Search',
+    'Azure Container Apps',
+    'Azure Functions',
+    'Azure Cosmos DB',
+    'Azure Database for PostgreSQL',
+    'Agent Framework',
+    'LangGraph',
+    'M365 Copilot',
+    'Microsoft Entra ID',
+    'Azure Developer CLI',
+  ]);
+  assert.deepStrictEqual(asset.labSlugs, []);
+});
