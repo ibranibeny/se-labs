@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useMemo } from 'react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import type { AssetType, ConversationId, SolutionAreaId } from '../lib/types';
 import { EMPTY_FILTERS, type FacetKey, type FilterState } from '../lib/filters';
 
@@ -25,7 +25,7 @@ function paramsToFilters(params: URLSearchParams): FilterState {
 
 function filtersToParams(f: FilterState): URLSearchParams {
   const p = new URLSearchParams();
-  if (f.q.trim()) p.set('q', f.q.trim());
+  if (f.q) p.set('q', f.q);
   if (f.conversations.length) p.set('conversation', f.conversations.join(','));
   if (f.solutionAreas.length) p.set('solution', f.solutionAreas.join(','));
   if (f.assetTypes.length) p.set('type', f.assetTypes.join(','));
@@ -36,21 +36,26 @@ function filtersToParams(f: FilterState): URLSearchParams {
 
 /** Filter state that lives in the URL query string (shareable + deep-linkable). */
 export function useCatalogFilters() {
-  const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const filters = useMemo(
+  const [filters, setFilters] = useState(
     () => paramsToFilters(new URLSearchParams(searchParams.toString())),
-    [searchParams],
   );
+
+  useEffect(() => {
+    setFilters(paramsToFilters(new URLSearchParams(searchParams.toString())));
+  }, [searchParams]);
 
   const commit = useCallback(
     (next: FilterState) => {
-      const qs = filtersToParams(next).toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      // Controlled inputs need an immediate state update to preserve the caret.
+      setFilters(next);
+      const url = new URL(window.location.href);
+      url.search = filtersToParams(next).toString();
+      // Sync useSearchParams without navigating or remounting the search input.
+      window.history.replaceState(null, '', url);
     },
-    [router, pathname],
+    [],
   );
 
   const setQ = useCallback(

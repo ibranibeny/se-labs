@@ -28,7 +28,7 @@ export type FacetKey = Exclude<keyof FilterState, 'q'>;
 
 function textMatch(a: ModuleAsset, q: string): boolean {
   if (!q.trim()) return true;
-  const needle = q.toLowerCase();
+  const needle = q.trim().toLowerCase();
   const haystack = [
     a.title,
     a.excerpt,

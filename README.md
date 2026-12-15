@@ -41,6 +41,9 @@ the landing stays fast as the catalog grows and detail pages stay crawlable.
 
 Filters combine as AND across facets / OR within a facet, and are stored in the
 URL query string so any filtered view is shareable and deep-linkable.
+Search results update on each keystroke. Query changes use the browser History
+API without navigating, so typing retains focus and the cursor position,
+including spaces in multi-word searches.
 
 ## Local development
 
