@@ -14,3 +14,5 @@ Local commands, static export and GitHub Pages deployment.
 - Without `DEPLOY_TARGET=gh-pages`, the `/se-labs` base path is not set.
 - Pages deployments use the `pages` concurrency group without cancelling an in-progress deployment.
 - The generated index is committed; regenerate and include it when content metadata changes. The index tests also invoke the generator.
+- The dev port comes from `package.json` (3001). `README.md` and `.github/skills/onboard-asset/SKILL.md` still say 3000. `README.md` also describes build output as `.next/`, but `next.config.mjs` configures a static export to `out/`.
+- `README.md` says to set `NEXT_PUBLIC_GITHUB_OWNER` and `NEXT_PUBLIC_GITHUB_REPO` as GitHub Variables, but `.github/workflows/deploy-gh-pages.yml` does not pass them to the build. Pages builds therefore use the defaults in `src/components/SubmitForm.tsx` unless the workflow is changed.
