@@ -17,4 +17,5 @@ How maintainers add assets and how the in-app Submit flow hands requests to GitH
 ## Conventions and gotchas
 - Use a unique filename matching the slug. Add optional labs with `module: <slug>` and select taxonomy values from `src/data/taxonomy.ts`.
 - The form exposes External URL under the Draft checkbox and has no `source_site` or `source_repo` fields; maintainers can set these in the file.
+- `renderAssetMarkdown` writes `products` as an unquoted YAML list; check values containing YAML punctuation before committing.
 - Regenerate the index with `npm run build:index` and verify changes with `npm run test:index`, `npm run typecheck` and `npm run build`. Update relevant asset-specific tests when needed.

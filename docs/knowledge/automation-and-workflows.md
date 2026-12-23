@@ -6,6 +6,7 @@ GitHub Actions and agentic workflows used by this repository.
 - `.github/workflows/deploy-gh-pages.yml` — Pages build and deployment.
 - `.github/workflows/knowledge-base.md` and its `.lock.yml` — daily and manually dispatched knowledge sync, also triggered when an issue closes as completed unless labelled `report`. It requests a PR with the `knowledge-base` and `documentation` labels.
 - `.github/workflows/daily-repo-activity-report.md` and its `.lock.yml` — daily or manually dispatched activity report issue, labelled `report` and `daily-activity` and set to expire after seven days.
+- `.github/aw/actions-lock.json` — gh-aw action pins; `.gitattributes` marks `*.lock.yml` as generated.
 - `.github/knowledge-base.json` — knowledge sync scope.
 - `.github/skills/`, `AGENTS.md` and `.github/copilot-instructions.md` — agent skills and repository instructions.
 
