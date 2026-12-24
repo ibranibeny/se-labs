@@ -10,15 +10,19 @@ How the Next.js static catalog portal is structured and how data flows from Mark
 - `src/lib/body.ts` — reads Markdown bodies and strips front matter.
 - `src/lib/filters.ts`, `src/hooks/useCatalogFilters.ts` — faceted filtering and URL query state.
 - `src/data/taxonomy.ts`, `src/lib/types.ts` — GTM vocabulary and catalog types.
-- `src/app/` — catalog, module, lab and submit routes; `src/components/` contains their UI and Markdown renderer.
+- `src/app/` — `/`, `/modules/[slug]`, `/labs/[slug]`, `/submit` and `not-found.tsx`; `src/app/layout.tsx` holds the header and footer.
+- `src/components/` — page UI; `Markdown.tsx` and `Mermaid.tsx` render content bodies.
 
 ## How it works
 - The catalog uses the metadata index without Markdown bodies. Detail pages use `generateStaticParams` and read bodies at build time.
 - Each catalog asset is a module; labs attach through their `module` slug.
 - Filters combine with AND across facets and OR within a facet. The hook updates local state and synchronizes query parameters via the History API.
-- Module pages show draft and external-link indicators when configured.
+- Text search (`src/lib/filters.ts`) matches title, excerpt, asset type, products and lab titles/excerpts. Facet counts ignore the selections within the facet being counted.
+- Cards and module pages show draft and external-link indicators when configured.
+- Markdown supports GFM, raw HTML, syntax highlighting and Mermaid fences.
 
 ## Conventions and gotchas
 - Use the `@/` alias for `src/` imports (see `tsconfig.json`).
 - The site is statically exported; server runtime features are not available after deployment.
 - The committed catalog index is generated; do not hand-edit it. `src/lib/body.ts` uses `node:fs` and belongs in server-side code.
+- Content bodies are not sanitized (`rehype-raw`; Mermaid `securityLevel: 'loose'`), so review contributed Markdown as trusted code.

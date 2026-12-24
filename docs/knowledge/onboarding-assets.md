@@ -15,6 +15,7 @@ How maintainers add assets and how the in-app Submit flow hands requests to GitH
 4. The issue contains the proposed `src/content/modules/<slug>.md`; a maintainer reviews it and implements an accepted request through a PR. A completed issue closure can trigger the knowledge-base workflow.
 
 ## Conventions and gotchas
-- Use a unique filename matching the slug. Add optional labs with `module: <slug>` and select taxonomy values from `src/data/taxonomy.ts`.
+- The form does not check whether a slug is already taken; reviewers must. Use a unique filename matching the slug. Add optional labs with `module: <slug>` and select taxonomy values from `src/data/taxonomy.ts`.
 - The form exposes External URL under the Draft checkbox and has no `source_site` or `source_repo` fields; maintainers can set these in the file.
+- The generated file writes `products` as an unquoted YAML flow list; check names containing YAML punctuation such as `:` or brackets.
 - Regenerate the index with `npm run build:index` and verify changes with `npm run test:index`, `npm run typecheck` and `npm run build`. Update relevant asset-specific tests when needed.
