@@ -78,6 +78,38 @@ test('build-index includes MAI, Explain from Zero as an external draft L300 demo
   assert.deepStrictEqual(asset.labSlugs, []);
 });
 
+test('build-index includes the real-deployment Azure Arc L400 demo', async () => {
+  const modules = await buildIndexAndReadModules();
+  const slug =
+    'l400-workshop-real-deployment-account-subscription-masked-azure-arc-from-zero-an-indonesian-datacenter-managed-from-southeast-asia';
+  const asset = getModule(modules, slug);
+
+  assert.equal(modules.filter((item) => item.slug === slug).length, 1);
+  assert.equal(asset.assetType, 'Demo');
+  assert.equal(asset.levelRange, 'L400');
+  assert.equal(asset.durationTotal, '4 hours');
+  assert.equal(asset.order, 37);
+  assert.equal(asset.externalUrl, 'https://ibranibeny.github.io/azure-arc-real-deployment/');
+  assert.equal(asset.sourceSite, asset.externalUrl);
+  assert.equal(asset.sourceRepo, 'https://github.com/ibranibeny/azure-arc-real-deployment');
+  assert.deepStrictEqual(asset.levels, [400]);
+  assert.deepStrictEqual(asset.solutionAreas, ['CAIP']);
+  assert.deepStrictEqual(asset.conversations, [
+    'ubiquitous-innovation',
+    'amplify-intelligence',
+    'ai-ready-productivity',
+    'modernize-confidence',
+  ]);
+  assert.deepStrictEqual(asset.products, [
+    'Azure Arc',
+    'Azure Kubernetes Service',
+    'SQL Server',
+    'Azure VM',
+    'Defender',
+  ]);
+  assert.deepStrictEqual(asset.labSlugs, []);
+});
+
 test('build-index derives levels for external assets from level_range', async () => {
   const modules = await buildIndexAndReadModules();
 
