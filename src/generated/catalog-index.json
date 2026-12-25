@@ -1236,6 +1236,41 @@
       ]
     },
     {
+      "slug": "l400-workshop-real-deployment-account-subscription-masked-azure-arc-from-zero-an-indonesian-datacenter-managed-from-southeast-asia",
+      "title": "L400 workshop · Real deployment Account & subscription masked Azure Arc from zero: an Indonesian datacenter, managed from Southeast Asia",
+      "excerpt": "A step-by-step account of a real deployment: three servers and a Kubernetes cluster in Indonesia Central connected to Azure Arc, monitored and assessed against best practices — with real screenshots, an animated architecture flow and Well-Architected Framework notes.",
+      "levelRange": "L400",
+      "durationTotal": "4 hours",
+      "order": 37,
+      "icon": "",
+      "color": "#0078d4",
+      "sourceSite": "https://ibranibeny.github.io/azure-arc-real-deployment/",
+      "sourceRepo": "https://github.com/ibranibeny/azure-arc-real-deployment",
+      "conversations": [
+        "ubiquitous-innovation",
+        "amplify-intelligence",
+        "ai-ready-productivity",
+        "modernize-confidence"
+      ],
+      "solutionAreas": [
+        "CAIP"
+      ],
+      "assetType": "Demo",
+      "products": [
+        "Azure Arc",
+        "Azure Kubernetes Service",
+        "SQL Server",
+        "Azure VM",
+        "Defender"
+      ],
+      "draft": false,
+      "externalUrl": "https://ibranibeny.github.io/azure-arc-real-deployment/",
+      "labSlugs": [],
+      "levels": [
+        400
+      ]
+    },
+    {
       "slug": "cloud-pki-certificates-as-the-key-to-a-private-company-portal",
       "title": "Cloud PKI certificates as the key to a private company portal",
       "excerpt": "An iPhone managed by Intune receives a certificate from Microsoft Cloud PKI, uses it to open an IKEv2/IPsec point-to-site tunnel to an Azure VPN gateway, and reaches a company portal on Azure Container Apps that is only published through Azure Private Link.",
