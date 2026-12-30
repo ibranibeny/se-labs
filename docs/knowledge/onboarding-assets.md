@@ -16,5 +16,7 @@ How maintainers add assets and how the in-app Submit flow hands requests to GitH
 
 ## Conventions and gotchas
 - Use a unique filename matching the slug. Add optional labs with `module: <slug>` and select taxonomy values from `src/data/taxonomy.ts`.
-- The form exposes External URL under the Draft checkbox and has no `source_site` or `source_repo` fields; maintainers can set these in the file.
+- The form shows External URL only when Draft is checked and has no `icon`, `source_site` or `source_repo` fields; maintainers can set these (or a non-draft `external_url`) in the file.
+- `renderAssetMarkdown` writes product tags unquoted in a YAML list; check tags containing YAML punctuation.
+- `README.md` suggests GitHub Variables for `NEXT_PUBLIC_GITHUB_*`, but `.github/workflows/deploy-gh-pages.yml` does not pass them to the build.
 - Regenerate the index with `npm run build:index` and verify changes with `npm run test:index`, `npm run typecheck` and `npm run build`. Update relevant asset-specific tests when needed.

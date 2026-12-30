@@ -16,6 +16,8 @@ The builder maps snake_case names to camelCase, defaults `order` to 999, `color`
 ## Lab front matter
 Fields include `title`, `module` (parent slug), `excerpt`, `level`, `duration`, `doc_type`, `persona`, `learning_path`, `nav_order`, `featured` and `report_issue`. The builder sorts labs by `nav_order`; module pages and lab navigation use the resulting order.
 
+Lab slugs are filenames; existing files use a numeric prefix (for example `01-arc-overview.md`). The `icon` field is stored in the index but not rendered on cards.
+
 ## Taxonomy
 - Conversations: `ai-flow-human-ambition`, `ubiquitous-innovation`, `amplify-intelligence`, `trusted-secure-platform`, `ai-ready-productivity`, `agentify-processes`, `modernize-confidence`, `unified-data-ai-estate`.
 - Solution areas: `CAIP`, `ABS`, `Security`. Asset types: `Workshop`, `Demo`, `Reference Architecture`, `Case Study`. Levels: 100–500.
