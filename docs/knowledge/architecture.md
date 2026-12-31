@@ -15,6 +15,7 @@ How the Next.js static catalog portal is structured and how data flows from Mark
 ## How it works
 - The catalog uses the metadata index without Markdown bodies. Detail pages use `generateStaticParams` and read bodies at build time.
 - Each catalog asset is a module; labs attach through their `module` slug.
+- Text search covers asset title, excerpt, type, products, and lab titles and excerpts. URL parameters are `q`, `conversation`, `solution`, `type`, `level` and `product`.
 - Filters combine with AND across facets and OR within a facet. The hook updates local state and synchronizes query parameters via the History API.
 - Module pages show draft and external-link indicators when configured.
 
@@ -22,3 +23,5 @@ How the Next.js static catalog portal is structured and how data flows from Mark
 - Use the `@/` alias for `src/` imports (see `tsconfig.json`).
 - The site is statically exported; server runtime features are not available after deployment.
 - The committed catalog index is generated; do not hand-edit it. `src/lib/body.ts` uses `node:fs` and belongs in server-side code.
+- `src/components/Markdown.tsx` renders raw HTML without a sanitizer and `src/components/Mermaid.tsx` uses `securityLevel: 'loose'`; review content before merging it.
+- `public/404.html` redirects to `/se-labs/` and its comment refers to hash routing, but the app uses path routes.

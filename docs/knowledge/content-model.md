@@ -14,7 +14,9 @@ Fields include `title`, `slug`, `excerpt`, `level_range`, `duration_total`, `ord
 The builder maps snake_case names to camelCase, defaults `order` to 999, `color` to `#0078d4` and `asset_type` to `Workshop`, and sorts modules by ascending order. List fields accept YAML lists or comma-separated strings. Levels come from associated lab levels, or from `level_range` if there are no positive lab levels; ranges support 100–500, an optional `L` prefix, and en/em dashes.
 
 ## Lab front matter
-Fields include `title`, `module` (parent slug), `excerpt`, `level`, `duration`, `doc_type`, `persona`, `learning_path`, `nav_order`, `featured` and `report_issue`. The builder sorts labs by `nav_order`; module pages and lab navigation use the resulting order.
+Fields include `title`, `module` (parent slug), `excerpt`, `level`, `duration`, `doc_type`, `persona`, `learning_path`, `nav_order`, `featured` and `report_issue`. The builder sorts labs by `nav_order`; module pages and lab navigation use the resulting order. Filename number prefixes do not set the order (for example, `14-sglang-architecture.md` has a lower `nav_order` than `11-provision-sglang-h100.md`).
+
+The `icon` and `featured` values are indexed, but no component displays them.
 
 ## Taxonomy
 - Conversations: `ai-flow-human-ambition`, `ubiquitous-innovation`, `amplify-intelligence`, `trusted-secure-platform`, `ai-ready-productivity`, `agentify-processes`, `modernize-confidence`, `unified-data-ai-estate`.
