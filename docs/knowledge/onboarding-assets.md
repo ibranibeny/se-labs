@@ -16,5 +16,8 @@ How maintainers add assets and how the in-app Submit flow hands requests to GitH
 
 ## Conventions and gotchas
 - Use a unique filename matching the slug. Add optional labs with `module: <slug>` and select taxonomy values from `src/data/taxonomy.ts`.
-- The form exposes External URL under the Draft checkbox and has no `source_site` or `source_repo` fields; maintainers can set these in the file.
+- The form shows and submits External URL only when Draft is checked. For a non-draft external asset, set `external_url` in the file.
+- The form has no `source_site` or `source_repo` fields; maintainers can set these in the file.
+- `renderAssetMarkdown` in `src/lib/submit.ts` writes `products` unquoted in a YAML list, so check tags containing YAML punctuation before committing a submitted file.
+- Slug uniqueness is not checked by form validation; check `src/content/modules/` when reviewing.
 - Regenerate the index with `npm run build:index` and verify changes with `npm run test:index`, `npm run typecheck` and `npm run build`. Update relevant asset-specific tests when needed.
